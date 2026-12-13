@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Fee Portal — Happy Model School</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    .fee-container { max-width: 780px; margin: 0 auto; }
+    .fee-box { background: var(--white); border: var(--rule); border-radius: 12px; padding: 2.5rem; box-shadow: 0 12px 32px rgba(17,42,26,0.06); }
+    .input-field { width: 100%; padding: 0.85rem 1rem; border: 1.5px solid rgba(17,42,26,0.28); border-radius: 6px; font-size: 0.98rem; font-family: inherit; }
+    .row-between { display: flex; justify-content: space-between; padding: 0.7rem 0; border-bottom: 1px dashed rgba(17,42,26,0.2); }
+    .policy-accordion { margin-top: 2.5rem; display: grid; gap: 0.9rem; }
+    details.policy-item { background: var(--white); border: var(--rule); border-radius: 8px; padding: 1.1rem 1.4rem; }
+    details.policy-item summary { font-weight: 700; cursor: pointer; color: var(--forest); }
+    details.policy-item p { margin-top: 0.75rem; font-size: 0.9rem; color: var(--slate); }
+  </style>
+</head>
+<body>
+  <div class="top-strip">
+    <span>Happy Model Shekshanik Samiti (Reg. No. 1336-1987)</span>
+    <span>Official Parent Fee Collection Portal • HBSE Code: 25860</span>
+  </div>
+
+  <nav class="navbar">
+    <a href="/" class="brand">
+      <img src="/images/logo.png" alt="HMS Logo" />
+      <div>
+        <span class="brand-title">Happy Model School</span>
+        <span class="brand-sub">Anandpur-Jharoth • Kharkhoda, Sonipat</span>
+      </div>
+    </a>
+    <div class="nav-links" id="primary-navigation">
+      <a href="/">Home</a>
+      <a href="/about">About & Leadership</a>
+      <a href="/campus">Academics & Campus</a>
+      <a href="/csr">CSR & Development</a>
+      <a href="/contact">Contact</a>
+      <a href="/fees" class="active">Parent Fee Portal</a>
+    </div>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <section class="section">
+    <div class="fee-container">
+      <div class="fee-box reveal-hero">
+        <span class="eyebrow">Digital Fee Desk</span>
+        <h1 style="font-size: 2.2rem; margin-bottom: 0.5rem;">Parent Online Fee Payment</h1>
+        <p style="color: var(--slate); margin-bottom: 1.8rem;">
+          Enter your ward's official School Admission Number to verify pending academic dues and download an instant stamped receipt.
+        </p>
+
+        <form id="lookupForm" style="display: flex; gap: 0.8rem; margin-bottom: 1.5rem;">
+          <input type="text" id="admissionInput" class="input-field" placeholder="Enter Admission No. (e.g. HMS2026-104)" required />
+          <button type="submit" class="btn-primary" style="white-space: nowrap;">Verify Dues</button>
+        </form>
+
+        <div id="errorMsg" style="color: var(--terracotta); font-weight: 600; display: none; margin-bottom: 1rem;"></div>
+
+        <!-- Student Fee Statement -->
+        <div id="studentCard" style="display: none; background: var(--bg-ivory); border: var(--rule); border-radius: 8px; padding: 1.6rem;">
+          <div class="row-between"><span>Student Name</span><strong id="stName"></strong></div>
+          <div class="row-between"><span>Class & Section</span><strong id="stClass"></strong></div>
+          <div class="row-between"><span>Parent / Guardian</span><strong id="stParent"></strong></div>
+          <div id="breakdownList" style="margin-top: 0.8rem;"></div>
+          <div class="row-between" style="border-bottom: none; font-size: 1.2rem; margin-top: 0.8rem; color: var(--terracotta);">
+            <strong>Total Net Payable</strong>
+            <strong id="stTotal"></strong>
+          </div>
+
+          <div id="payActions" style="margin-top: 1.4rem; border-top: var(--rule); padding-top: 1.2rem;">
+            <label style="font-weight: 800; font-size: 0.95rem; display: block; margin-bottom: 0.6rem;">Choose a secure payment gateway</label>
+            <div class="gateway-options" role="radiogroup" aria-label="Payment gateway">
+              <div class="gateway-option">
+                <input type="radio" id="gatewayRazorpay" name="paymentGateway" value="razorpay" checked />
+                <label for="gatewayRazorpay">Razorpay</label>
+              </div>
+              <div class="gateway-option">
+                <input type="radio" id="gatewayCashfree" name="paymentGateway" value="cashfree" />
+                <label for="gatewayCashfree">Cashfree Payments</label>
+              </div>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--slate); margin-bottom: 1rem;">
+              Choose UPI, cards, or net banking securely on the provider's checkout page.
+            </p>
+
+            <label style="display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.85rem; color: var(--slate); margin-bottom: 1.2rem; cursor: pointer;">
+              <input type="checkbox" id="policyAgree" required style="margin-top: 0.25rem;" />
+              <span>
+                I confirm the student details above and agree to Happy Model School's
+                <a href="/legal#terms" style="color: var(--forest); font-weight: 600;">Terms & Conditions</a>,
+                <a href="/legal#privacy" style="color: var(--forest); font-weight: 600;">Privacy Policy</a>, and
+                <a href="/legal#refund" style="color: var(--forest); font-weight: 600;">Fee Refund & Cancellation Policy</a>.
+              </span>
+            </label>
+
+            <button id="payNowBtn" class="btn-primary" style="width: 100%; text-align: center;">
+              Proceed to Pay Securely
+            </button>
+            <p id="paymentStatus" class="status-message" role="status" aria-live="polite" style="display: none;"></p>
+          </div>
+        </div>
+
+        <!-- Digital Receipt -->
+        <div id="receiptCard" style="display: none; margin-top: 1.5rem; background: var(--ochre-soft); border: 1.5px solid var(--ochre); border-radius: 8px; padding: 1.6rem;">
+          <h3 style="font-size: 1.35rem; color: var(--forest);">✓ Fee Payment Recorded</h3>
+          <p style="margin: 0.4rem 0; font-size: 0.92rem;">Happy Model Shekshanik Samiti (HBSE Code: 25860)</p>
+          <p style="margin: 0.4rem 0;">Official Receipt No: <strong id="recNo"></strong></p>
+          <p>Amount Credited: <strong id="recAmt"></strong></p>
+          <p>Payment Gateway: <strong id="recGateway"></strong></p>
+          <button onclick="window.print()" class="btn-outline" style="margin-top: 1rem;">Print / Save Official Receipt</button>
+        </div>
+      </div>
+
+      <!-- Mandatory Payment Policies Section -->
+      <div class="policy-accordion">
+        <h3 style="font-size: 1.35rem; margin-bottom: 0.3rem;">Fee Portal Governance & Policies</h3>
+        <details class="policy-item" open>
+          <summary>1. Terms & Conditions (Online Fee Collection)</summary>
+          <p>
+            Online fee payments are collected on behalf of <strong>Happy Model School</strong>, operated by <strong>Happy Model Shekshanik Samiti</strong> (Reg. No. 1336-1987, Anandpur-Jharoth, Sonipat). Parents must verify the student's Admission Number, Name, and Class before initiating payment. A transaction is deemed complete only upon receipt of final settlement confirmation from the payment gateway/bank; failed or pending transactions are reconciled within 2–3 working days. <a href="/legal#terms">Read full Terms →</a>
+          </p>
+        </details>
+
+        <details class="policy-item">
+          <summary>2. Privacy & Data Protection Policy</summary>
+          <p>
+            Student and parent records (Admission Number, student name, guardian contact details, and fee ledger history) are used strictly for academic administration, statutory HBSE/Samiti accounting, and receipt generation. Happy Model School does not sell, rent, or share personal or financial information with third-party marketers, and card/UPI credentials are processed solely by PCI-DSS compliant payment partners. <a href="/legal#privacy">Read full Privacy Policy →</a>
+          </p>
+        </details>
+
+        <details class="policy-item">
+          <summary>3. Fee Refund & Cancellation Policy</summary>
+          <p>
+            Tuition, laboratory, and annual academic fees once paid are generally non-refundable and non-transferable. However, in the event of a verified <strong>duplicate payment</strong> or technical excess debit against the same Admission Number, parents may submit a written refund request with bank UTR proof at the school accounts office within <strong>15 working days</strong>; verified excess amounts are adjusted against upcoming term dues or refunded to the original source account within 7–14 working days. <a href="/legal#refund">Read full Refund Policy →</a>
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div><h3 class="serif" style="color: var(--white); font-size: 1.5rem; margin-bottom: 0.75rem;">Happy Model School</h3><p style="font-size: 0.9rem; opacity: 0.85;">Happy Model Shekshanik Samiti (Reg. 1336-1987)<br />HBSE Affiliation No. 18115 • School Code: 25860</p></div>
+      <div><h4>Institution</h4><a href="/about">About & Leadership</a><a href="/campus">Academics & Campus</a><a href="/csr">CSR Partnerships</a><a href="/contact">Contact Office</a></div>
+      <div><h4>Parents & Legal</h4><a href="/fees">Online Fee Portal</a><a href="/legal#terms">Terms & Conditions</a><a href="/legal#privacy">Privacy Policy</a><a href="/legal#refund">Fee Refund Policy</a></div>
+      <div><h4>Accounts Helpdesk</h4><p style="font-size: 0.9rem;">+91 999-669-5007</p><p style="font-size: 0.9rem;">happymodelschool1987@gmail.com</p></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Happy Model Shekshanik Samiti.</span><span>Anandpur-Jharoth, Sonipat, Haryana – 131403</span></div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
+  <script src="/js/motion.js"></script>
+  <script src="/js/fees.js"></script>
+</body>
+</html>

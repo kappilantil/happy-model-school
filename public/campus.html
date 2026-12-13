@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus & Student Life — Happy Model School</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.5rem;
+    }
+    .bento-wide { grid-column: span 8; }
+    .bento-tall { grid-column: span 4; }
+    .bento-half { grid-column: span 6; }
+    @media (max-width: 900px) {
+      .bento-wide, .bento-tall, .bento-half { grid-column: span 12; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="brand"><img src="/images/logo.png" alt="HMS Logo" /><span>HAPPY MODEL SCHOOL</span></a>
+    <div class="nav-links" id="primary-navigation">
+      <a href="/">Home</a>
+      <a href="/about">Our Story</a>
+      <a href="/campus" class="active">Campus & Life</a>
+      <a href="/contact">Contact</a>
+      <a href="/fees" class="btn-pill">Pay Fees Online →</a>
+    </div>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <section class="section">
+    <span class="sticker-tag">Life at HMS</span>
+    <h1 class="reveal-hero" style="font-size: clamp(2.5rem, 4.5vw, 4rem); margin-bottom: 2.5rem;">
+      Classrooms, Quizzes & National Spirit.
+    </h1>
+
+    <div class="bento-grid">
+      <div class="card-brutal bento-wide pop-card">
+        <img src="/images/gallery-3.jpg" alt="Inter-Class Maths Quiz Competition" style="height: 360px;" />
+        <div class="card-body"><h3>Inter-Class Maths Quiz Competition</h3><p>Encouraging analytical confidence and stage presence across grades.</p></div>
+      </div>
+      <div class="card-brutal bento-tall pop-card">
+        <img src="/images/gallery-1.jpg" alt="Early Learners" style="height: 360px;" />
+        <div class="card-body"><h3>Foundational Years</h3><p>Confidence built from day one on campus.</p></div>
+      </div>
+      <div class="card-brutal bento-half pop-card">
+        <img src="/images/lab.jpg" alt="Computer Lab" style="height: 300px;" />
+        <div class="card-body"><h3>Digital & Computer Lab</h3><p>Hands-on computer literacy for rural youth.</p></div>
+      </div>
+      <div class="card-brutal bento-half pop-card">
+        <img src="/images/gallery-5.jpg" alt="National Celebrations" style="height: 300px;" />
+        <div class="card-body"><h3>Cultural & National Celebrations</h3><p>Discipline, unity, and pride in every assembly.</p></div>
+      </div>
+      <div class="card-brutal bento-half pop-card">
+        <img src="/images/gallery-2.jpg" alt="Interactive Classrooms" style="height: 300px;" />
+        <div class="card-body"><h3>Interactive Classrooms</h3><p>Close teacher mentorship and peer collaboration.</p></div>
+      </div>
+      <div class="card-brutal bento-half pop-card">
+        <img src="/images/gallery-4.jpg" alt="HMS Faculty" style="height: 300px;" />
+        <div class="card-body"><h3>Dedicated Educators</h3><p>80% women faculty driving academic excellence.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="/js/motion.js"></script>
+</body>
+</html>
