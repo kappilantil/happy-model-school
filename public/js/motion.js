@@ -102,7 +102,7 @@ function setupScrollClimber() {
     rope.className = 'scroll-climber__rope';
     const figure = document.createElement('img');
     figure.className = 'scroll-climber__figure';
-    figure.src = '/images/student-climber.svg';
+    figure.src = '/images/monkey-climber.svg';
     figure.alt = '';
     climber.append(rope, figure);
     document.body.appendChild(climber);

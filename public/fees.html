@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Online Fee Portal — Happy Model School</title>
+  <title>Payment — Happy Model School</title>
   <link rel="stylesheet" href="/css/style.css" />
   <style>
     .fee-container { max-width: 780px; margin: 0 auto; }
@@ -19,7 +19,7 @@
 <body>
   <div class="top-strip">
     <span>Happy Model Shekshanik Samiti (Reg. No. 1336-1987)</span>
-    <span>Official Parent Fee Collection Portal • HBSE Code: 25860</span>
+    <span>Official School Payment Portal • HBSE Code: 25860</span>
   </div>
 
   <nav class="navbar">
@@ -36,7 +36,7 @@
       <a href="/campus">Academics & Campus</a>
       <a href="/csr">CSR & Development</a>
       <a href="/contact">Contact</a>
-      <a href="/fees" class="active">Parent Fee Portal</a>
+      <a href="/payment" class="active">Payment</a>
     </div>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open menu">
       <span></span><span></span><span></span>
@@ -46,88 +46,165 @@
   <section class="section">
     <div class="fee-container">
       <div class="fee-box reveal-hero">
-        <span class="eyebrow">Digital Fee Desk</span>
-        <h1 style="font-size: 2.2rem; margin-bottom: 0.5rem;">Parent Online Fee Payment</h1>
+        <span class="eyebrow">Digital Payment Desk</span>
+        <h1 style="font-size: 2.2rem; margin-bottom: 0.5rem;">School Payments</h1>
         <p style="color: var(--slate); margin-bottom: 1.8rem;">
-          Enter your ward's official School Admission Number to verify pending academic dues and download an instant stamped receipt.
+          Choose fee payment to view your ward's dues, or make a contribution to support the school.
         </p>
 
-        <form id="lookupForm" style="display: flex; gap: 0.8rem; margin-bottom: 1.5rem;">
-          <input type="text" id="admissionInput" class="input-field" placeholder="Enter Admission No. (e.g. HMS2026-104)" required />
-          <button type="submit" class="btn-primary" style="white-space: nowrap;">Verify Dues</button>
-        </form>
+        <div class="payment-tabs" role="group" aria-label="Select payment type">
+          <button id="feeTab" class="payment-tab" type="button" aria-pressed="false" aria-controls="feeMode">Fee Payment</button>
+          <button id="donationTab" class="payment-tab" type="button" aria-pressed="false" aria-controls="donationMode">Donation Payment</button>
+        </div>
 
-        <div id="errorMsg" style="color: var(--terracotta); font-weight: 600; display: none; margin-bottom: 1rem;"></div>
+        <div id="paymentGatewayPicker" class="payment-gateway-picker" hidden>
+          <h2>Choose a secure payment gateway</h2>
+          <div class="gateway-options" role="radiogroup" aria-label="Payment gateway">
+            <div class="gateway-option">
+              <input type="radio" id="gatewayRazorpay" name="paymentGateway" value="razorpay" checked />
+              <label for="gatewayRazorpay">Razorpay</label>
+            </div>
+            <div class="gateway-option">
+              <input type="radio" id="gatewayCashfree" name="paymentGateway" value="cashfree" />
+              <label for="gatewayCashfree">Cashfree Payments</label>
+            </div>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--slate);">
+            Choose UPI, cards, or net banking securely on the provider's checkout page.
+          </p>
+        </div>
 
-        <!-- Student Fee Statement -->
-        <div id="studentCard" style="display: none; background: var(--bg-ivory); border: var(--rule); border-radius: 8px; padding: 1.6rem;">
-          <div class="row-between"><span>Student Name</span><strong id="stName"></strong></div>
-          <div class="row-between"><span>Class & Section</span><strong id="stClass"></strong></div>
-          <div class="row-between"><span>Parent / Guardian</span><strong id="stParent"></strong></div>
-          <div id="breakdownList" style="margin-top: 0.8rem;"></div>
-          <div class="row-between" style="border-bottom: none; font-size: 1.2rem; margin-top: 0.8rem; color: var(--terracotta);">
-            <strong>Total Net Payable</strong>
-            <strong id="stTotal"></strong>
+        <section id="feeMode" class="payment-mode-panel" role="tabpanel" aria-labelledby="feeTab" hidden>
+          <form id="lookupForm" style="display: flex; gap: 0.8rem; margin-bottom: 1.5rem;">
+            <input type="text" id="admissionInput" class="input-field" placeholder="Enter Admission No. (e.g. 104)" required />
+            <button type="submit" class="btn-primary" style="white-space: nowrap;">Verify Dues</button>
+          </form>
+
+          <div id="errorMsg" style="color: var(--terracotta); font-weight: 600; display: none; margin-bottom: 1rem;"></div>
+
+          <div id="studentCard" style="display: none; background: var(--bg-ivory); border: var(--rule); border-radius: 8px; padding: 1.6rem;">
+            <div class="row-between"><span>Student Name</span><strong id="stName"></strong></div>
+            <div class="row-between"><span>Class & Section</span><strong id="stClass"></strong></div>
+            <div class="row-between"><span>Parent / Guardian</span><strong id="stParent"></strong></div>
+            <div id="breakdownList" style="margin-top: 0.8rem;"></div>
+            <div class="row-between" style="border-bottom: none; font-size: 1.2rem; margin-top: 0.8rem; color: var(--terracotta);">
+              <strong>Total Net Payable</strong>
+              <strong id="stTotal"></strong>
+            </div>
+
+            <div id="payActions" style="margin-top: 1.4rem; border-top: var(--rule); padding-top: 1.2rem;">
+              <label class="payment-policy" style="margin-bottom: 1.2rem;">
+                <input type="checkbox" id="policyAgree" />
+                <span>
+                  I confirm the student details above and agree to Happy Model School's
+                  <a href="/legal#terms" style="color: var(--forest); font-weight: 600;">Terms & Conditions</a>,
+                  <a href="/legal#privacy" style="color: var(--forest); font-weight: 600;">Privacy Policy</a>, and
+                  <a href="/legal#refund" style="color: var(--forest); font-weight: 600;">Fee Refund & Cancellation Policy</a>.
+                </span>
+              </label>
+
+              <button id="payNowBtn" class="btn-primary" style="width: 100%; text-align: center;">
+                Proceed to Pay Securely
+              </button>
+              <p id="paymentStatus" class="status-message" role="status" aria-live="polite" style="display: none;"></p>
+            </div>
           </div>
 
-          <div id="payActions" style="margin-top: 1.4rem; border-top: var(--rule); padding-top: 1.2rem;">
-            <label style="font-weight: 800; font-size: 0.95rem; display: block; margin-bottom: 0.6rem;">Choose a secure payment gateway</label>
-            <div class="gateway-options" role="radiogroup" aria-label="Payment gateway">
-              <div class="gateway-option">
-                <input type="radio" id="gatewayRazorpay" name="paymentGateway" value="razorpay" checked />
-                <label for="gatewayRazorpay">Razorpay</label>
-              </div>
-              <div class="gateway-option">
-                <input type="radio" id="gatewayCashfree" name="paymentGateway" value="cashfree" />
-                <label for="gatewayCashfree">Cashfree Payments</label>
+          <div id="receiptCard" style="display: none; margin-top: 1.5rem; background: var(--ochre-soft); border: 1.5px solid var(--ochre); border-radius: 8px; padding: 1.6rem;">
+            <h3 style="font-size: 1.35rem; color: var(--forest);">✓ Fee Payment Recorded</h3>
+            <p style="margin: 0.4rem 0; font-size: 0.92rem;">Happy Model Shekshanik Samiti (HBSE Code: 25860)</p>
+            <p style="margin: 0.4rem 0;">Official Receipt No: <strong id="recNo"></strong></p>
+            <p>Amount Credited: <strong id="recAmt"></strong></p>
+            <p>Payment Gateway: <strong id="recGateway"></strong></p>
+            <button onclick="window.print()" class="btn-outline" style="margin-top: 1rem;">Print / Save Official Receipt</button>
+          </div>
+        </section>
+
+        <section id="donationMode" class="payment-mode-panel" role="tabpanel" aria-labelledby="donationTab" hidden>
+          <form id="donationForm" class="donation-form">
+            <div class="donation-field">
+              <label for="donationAmount">Donation amount (INR)</label>
+              <input type="number" id="donationAmount" class="input-field" min="1" step="0.01" inputmode="decimal" placeholder="Enter an amount" required />
+              <div class="donation-amount-presets" aria-label="Quick donation amounts">
+                <button type="button" data-donation-amount="500">₹500</button>
+                <button type="button" data-donation-amount="1000">₹1,000</button>
+                <button type="button" data-donation-amount="2500">₹2,500</button>
               </div>
             </div>
-            <p style="font-size: 0.85rem; color: var(--slate); margin-bottom: 1rem;">
-              Choose UPI, cards, or net banking securely on the provider's checkout page.
+
+            <label class="anonymous-toggle" for="anonymousDonation">
+              <input type="checkbox" id="anonymousDonation" />
+              <span><strong>Anonymous Donation</strong><br />Your name, phone number, and email will not be collected or saved.</span>
+            </label>
+
+            <fieldset id="donorContactFields" class="donor-contact-fields" aria-disabled="false">
+              <legend>Donor details</legend>
+              <div class="donation-fields-grid">
+                <div class="donation-field">
+                  <label for="donorName">Name</label>
+                  <input type="text" id="donorName" class="input-field" autocomplete="name" maxlength="120" required />
+                </div>
+                <div class="donation-field">
+                  <label for="donorPhone">Phone Number</label>
+                  <input type="tel" id="donorPhone" class="input-field" autocomplete="tel" inputmode="tel" maxlength="20" required />
+                </div>
+                <div class="donation-field">
+                  <label for="donorEmail">Email</label>
+                  <input type="email" id="donorEmail" class="input-field" autocomplete="email" maxlength="254" required />
+                </div>
+              </div>
+            </fieldset>
+
+            <p id="anonymousGatewayNote" class="anonymous-gateway-note" hidden>
+              Cashfree requires a phone number for checkout. Choose Razorpay to keep this donation anonymous.
             </p>
 
-            <label style="display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.85rem; color: var(--slate); margin-bottom: 1.2rem; cursor: pointer;">
-              <input type="checkbox" id="policyAgree" required style="margin-top: 0.25rem;" />
+            <div class="donation-field">
+              <label for="donationMessage">A message to us (optional)</label>
+              <textarea id="donationMessage" maxlength="1000" placeholder="Share a note with the school (optional)"></textarea>
+            </div>
+
+            <label class="payment-policy">
+              <input type="checkbox" id="donationPolicyAgree" />
               <span>
-                I confirm the student details above and agree to Happy Model School's
+                I agree to Happy Model School's
                 <a href="/legal#terms" style="color: var(--forest); font-weight: 600;">Terms & Conditions</a>,
                 <a href="/legal#privacy" style="color: var(--forest); font-weight: 600;">Privacy Policy</a>, and
                 <a href="/legal#refund" style="color: var(--forest); font-weight: 600;">Fee Refund & Cancellation Policy</a>.
               </span>
             </label>
 
-            <button id="payNowBtn" class="btn-primary" style="width: 100%; text-align: center;">
-              Proceed to Pay Securely
+            <button id="donateNowBtn" class="btn-primary" type="submit" style="width: 100%; text-align: center;">
+              Proceed to Donation Checkout
             </button>
-            <p id="paymentStatus" class="status-message" role="status" aria-live="polite" style="display: none;"></p>
-          </div>
-        </div>
+            <p id="donationStatus" class="status-message" role="status" aria-live="polite" style="display: none;"></p>
+          </form>
 
-        <!-- Digital Receipt -->
-        <div id="receiptCard" style="display: none; margin-top: 1.5rem; background: var(--ochre-soft); border: 1.5px solid var(--ochre); border-radius: 8px; padding: 1.6rem;">
-          <h3 style="font-size: 1.35rem; color: var(--forest);">✓ Fee Payment Recorded</h3>
-          <p style="margin: 0.4rem 0; font-size: 0.92rem;">Happy Model Shekshanik Samiti (HBSE Code: 25860)</p>
-          <p style="margin: 0.4rem 0;">Official Receipt No: <strong id="recNo"></strong></p>
-          <p>Amount Credited: <strong id="recAmt"></strong></p>
-          <p>Payment Gateway: <strong id="recGateway"></strong></p>
-          <button onclick="window.print()" class="btn-outline" style="margin-top: 1rem;">Print / Save Official Receipt</button>
-        </div>
+          <div id="donationReceipt" class="donation-receipt" style="display: none;">
+            <h3 style="font-size: 1.35rem; color: var(--forest);">✓ Donation Recorded</h3>
+            <p style="margin: 0.4rem 0;">Happy Model Shekshanik Samiti (HBSE Code: 25860)</p>
+            <p style="margin: 0.4rem 0;">Official Receipt No: <strong id="donationRecNo"></strong></p>
+            <p>Amount Credited: <strong id="donationRecAmt"></strong></p>
+            <p>Payment Gateway: <strong id="donationRecGateway"></strong></p>
+            <button onclick="window.print()" class="btn-outline" style="margin-top: 1rem;">Print / Save Official Receipt</button>
+          </div>
+        </section>
       </div>
 
       <!-- Mandatory Payment Policies Section -->
       <div class="policy-accordion">
-        <h3 style="font-size: 1.35rem; margin-bottom: 0.3rem;">Fee Portal Governance & Policies</h3>
+        <h3 style="font-size: 1.35rem; margin-bottom: 0.3rem;">Payment Governance & Policies</h3>
         <details class="policy-item" open>
           <summary>1. Terms & Conditions (Online Fee Collection)</summary>
           <p>
-            Online fee payments are collected on behalf of <strong>Happy Model School</strong>, operated by <strong>Happy Model Shekshanik Samiti</strong> (Reg. No. 1336-1987, Anandpur-Jharoth, Sonipat). Parents must verify the student's Admission Number, Name, and Class before initiating payment. A transaction is deemed complete only upon receipt of final settlement confirmation from the payment gateway/bank; failed or pending transactions are reconciled within 2–3 working days. <a href="/legal#terms">Read full Terms →</a>
+            Fee payments and donations are collected on behalf of <strong>Happy Model School</strong>, operated by <strong>Happy Model Shekshanik Samiti</strong> (Reg. No. 1336-1987, Anandpur-Jharoth, Sonipat). Parents must verify the student's Admission Number, Name, and Class before a fee payment. A donation is deemed complete only upon confirmation from the payment gateway/bank; failed or pending transactions are reconciled within 2–3 working days. <a href="/legal#terms">Read full Terms →</a>
           </p>
         </details>
 
         <details class="policy-item">
           <summary>2. Privacy & Data Protection Policy</summary>
           <p>
-            Student and parent records (Admission Number, student name, guardian contact details, and fee ledger history) are used strictly for academic administration, statutory HBSE/Samiti accounting, and receipt generation. Happy Model School does not sell, rent, or share personal or financial information with third-party marketers, and card/UPI credentials are processed solely by PCI-DSS compliant payment partners. <a href="/legal#privacy">Read full Privacy Policy →</a>
+            Student and parent records are used for academic administration, statutory accounting, and receipt generation. Non-anonymous donor details are used to record donations and issue receipts; anonymous donations do not store donor contact details. Card/UPI credentials are processed solely by the payment partners. <a href="/legal#privacy">Read full Privacy Policy →</a>
           </p>
         </details>
 
@@ -145,7 +222,7 @@
     <div class="footer-grid">
       <div><h3 class="serif" style="color: var(--white); font-size: 1.5rem; margin-bottom: 0.75rem;">Happy Model School</h3><p style="font-size: 0.9rem; opacity: 0.85;">Happy Model Shekshanik Samiti (Reg. 1336-1987)<br />HBSE Affiliation No. 18115 • School Code: 25860</p></div>
       <div><h4>Institution</h4><a href="/about">About & Leadership</a><a href="/campus">Academics & Campus</a><a href="/csr">CSR Partnerships</a><a href="/contact">Contact Office</a></div>
-      <div><h4>Parents & Legal</h4><a href="/fees">Online Fee Portal</a><a href="/legal#terms">Terms & Conditions</a><a href="/legal#privacy">Privacy Policy</a><a href="/legal#refund">Fee Refund Policy</a></div>
+      <div><h4>Parents & Legal</h4><a href="/payment">Payment</a><a href="/legal#terms">Terms & Conditions</a><a href="/legal#privacy">Privacy Policy</a><a href="/legal#refund">Fee Refund Policy</a></div>
       <div><h4>Accounts Helpdesk</h4><p style="font-size: 0.9rem;">+91 999-669-5007</p><p style="font-size: 0.9rem;">happymodelschool1987@gmail.com</p></div>
     </div>
     <div class="footer-bottom"><span>© 2026 Happy Model Shekshanik Samiti.</span><span>Anandpur-Jharoth, Sonipat, Haryana – 131403</span></div>
