@@ -52,15 +52,22 @@ function splitHeadlineWords(selector) {
 function splitHeroHeadlineLetters() {
   document.querySelectorAll('.home-headline .word-inner').forEach((word) => {
     const fragment = document.createDocumentFragment();
-    Array.from(word.textContent).forEach((character) => {
-      if (/\s/.test(character)) {
-        fragment.appendChild(document.createTextNode(character));
+    word.textContent.split(/(\s+)/).forEach((part) => {
+      if (/^\s+$/.test(part)) {
+        fragment.appendChild(document.createTextNode(part));
         return;
       }
-      const letter = document.createElement('span');
-      letter.className = 'hero-letter';
-      letter.textContent = character;
-      fragment.appendChild(letter);
+
+      if (!part) return;
+      const heroWord = document.createElement('span');
+      heroWord.className = 'hero-word';
+      Array.from(part).forEach((character) => {
+        const letter = document.createElement('span');
+        letter.className = 'hero-letter';
+        letter.textContent = character;
+        heroWord.appendChild(letter);
+      });
+      fragment.appendChild(heroWord);
     });
     word.replaceChildren(fragment);
   });

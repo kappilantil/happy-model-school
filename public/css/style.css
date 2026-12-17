@@ -53,6 +53,10 @@ h1, h2, h3, .display-font {
   transform-origin: 50% 100%;
   will-change: transform, opacity;
 }
+.hero-word {
+  display: inline-block;
+  white-space: nowrap;
+}
 
 /* Top Institutional Strip */
 .top-strip {
