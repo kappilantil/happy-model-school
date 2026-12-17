@@ -53,6 +53,10 @@ function splitHeroHeadlineLetters() {
   document.querySelectorAll('.home-headline .word-inner').forEach((word) => {
     const fragment = document.createDocumentFragment();
     Array.from(word.textContent).forEach((character) => {
+      if (/\s/.test(character)) {
+        fragment.appendChild(document.createTextNode(character));
+        return;
+      }
       const letter = document.createElement('span');
       letter.className = 'hero-letter';
       letter.textContent = character;
