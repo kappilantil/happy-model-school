@@ -32,6 +32,7 @@ function showFeeReceipt(receipt) {
   document.getElementById('recAmt').textContent = `₹${receipt.amount_paid}`;
   document.getElementById('recGateway').textContent =
     receipt.payment_mode === 'cashfree' ? 'Cashfree Payments' : 'Razorpay';
+  document.getElementById('downloadFeeReceipt').href = receipt.download_url;
   document.getElementById('receiptCard').style.display = 'block';
 }
 

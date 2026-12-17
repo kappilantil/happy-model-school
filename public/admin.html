@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Dashboard — Happy Model School</title>
+  <link rel="icon" href="/favicon.ico?v=2" type="image/x-icon" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body class="admin-page">
+  <header class="admin-header">
+    <a class="admin-brand" href="/">
+      <img src="/images/logo.png" alt="" />
+      <span>Happy Model School <small>Site & fee administration</small></span>
+    </a>
+    <a class="admin-home-link" href="/">Back to website</a>
+  </header>
+
+  <main class="admin-main">
+    <section id="loginPanel" class="admin-panel admin-login" aria-labelledby="loginTitle">
+      <span class="eyebrow">Restricted access</span>
+      <h1 id="loginTitle">Admin sign in</h1>
+      <p>Sign in with the administrator account configured by the school.</p>
+      <form id="loginForm" class="admin-form">
+        <label for="adminEmail">Admin email</label>
+        <input id="adminEmail" name="email" type="email" autocomplete="username" required />
+        <label for="adminPassword">Password</label>
+        <input id="adminPassword" name="password" type="password" autocomplete="current-password" required />
+        <button id="loginButton" class="btn-primary" type="submit">Sign in</button>
+        <p id="loginStatus" class="admin-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="dashboardPanel" class="admin-panel" aria-labelledby="dashboardTitle" hidden>
+      <div class="admin-dashboard-heading">
+        <div>
+          <span class="eyebrow">School administration</span>
+          <h1 id="dashboardTitle">Admin dashboard</h1>
+          <p>Manage public website content, school photos, contact details, and monthly student fees.</p>
+        </div>
+        <button id="logoutButton" class="btn-outline" type="button">Sign out</button>
+      </div>
+
+      <div class="admin-account-bar">
+        Signed in as <strong id="signedInEmail"></strong>
+      </div>
+
+      <div class="admin-mode-tabs" role="tablist" aria-label="Admin sections">
+        <button id="siteManagementTab" class="admin-mode-tab" type="button" role="tab" aria-selected="false" aria-controls="siteManagementPanel">Site Management</button>
+        <button id="feeManagementTab" class="admin-mode-tab" type="button" role="tab" aria-selected="true" aria-controls="feeManagementPanel">Fee Management</button>
+      </div>
+
+      <section id="siteManagementPanel" class="admin-site-panel" role="tabpanel" aria-labelledby="siteManagementTab" hidden>
+        <div class="admin-section-heading">
+          <div>
+            <span class="eyebrow">Website content</span>
+            <h2>Site Management</h2>
+            <p>Edit the main page text, contact details, and photos displayed across the website.</p>
+          </div>
+        </div>
+        <div class="admin-storage-note">
+          Uploaded photos are stored in the <strong>site-media</strong> public bucket in Supabase Storage, not on this server. They remain available after app restarts and deployments. Supported formats: JPEG, PNG, WebP; maximum 5 MB per image.
+        </div>
+        <p id="siteManagementStatus" class="admin-status" role="status" aria-live="polite"></p>
+        <div class="admin-site-controls">
+          <label for="sitePageSelect">Page to edit</label>
+          <select id="sitePageSelect"></select>
+        </div>
+        <form id="siteContentForm" class="admin-form admin-site-text-form">
+          <div id="siteTextFields" class="admin-site-text-fields"></div>
+          <button id="saveSiteContentButton" class="btn-primary" type="submit">Save page text</button>
+        </form>
+        <div class="admin-site-images-heading">
+          <h3>Page photos</h3>
+          <p>Replacing a photo updates the live website. Use “Restore default” to switch back to the original bundled image.</p>
+        </div>
+        <div id="siteImageGrid" class="admin-site-image-grid"></div>
+      </section>
+
+      <section id="feeManagementPanel" class="admin-fee-panel" role="tabpanel" aria-labelledby="feeManagementTab">
+      <div class="admin-import-card">
+        <h2>Import monthly fee records</h2>
+        <p>Upload one row per student per month. A repeated upload for the same student and month will not add the fee twice.</p>
+        <a class="btn-outline admin-template-link" href="/api/admin/students/template.xlsx">Download Excel template</a>
+
+        <div class="admin-import-guidance">
+          <strong>Required columns:</strong>
+          <code>admission_no</code>, <code>student_name</code>, <code>class_name</code>,
+          <code>parent_name</code>, <code>phone</code>, <code>period</code> (YYYY-MM), and
+          <code>monthly_fee</code>. Optional columns are <code>description</code> and
+          <code>fee_breakdown</code> (a JSON object of fee labels and numeric amounts).
+        </div>
+
+        <div class="admin-warning">
+          Payments are allocated to the oldest unpaid month first. Re-importing an unchanged month is safe; a month with recorded payments cannot be altered.
+          Invalid rows cancel the complete import.
+        </div>
+
+        <form id="importForm" class="admin-form admin-upload-form">
+          <label for="studentWorkbook">Excel workbook (.xlsx, max 5 MB)</label>
+          <input id="studentWorkbook" name="file" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required />
+          <button id="importButton" class="btn-primary" type="submit">Import monthly charges</button>
+          <p id="importStatus" class="admin-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <details class="admin-add-card">
+        <summary>Add a student or monthly fee manually</summary>
+        <p>For an existing student, enter the same admission number and add the next month’s fee.</p>
+        <form id="studentForm" class="admin-form admin-student-form">
+          <label for="recordAdmissionNo">Admission number</label>
+          <input id="recordAdmissionNo" name="admission_no" type="text" maxlength="64" required />
+          <label for="recordStudentName">Student name</label>
+          <input id="recordStudentName" name="student_name" type="text" maxlength="120" required />
+          <label for="recordClassName">Class & section</label>
+          <input id="recordClassName" name="class_name" type="text" maxlength="80" required />
+          <label for="recordParentName">Parent / guardian</label>
+          <input id="recordParentName" name="parent_name" type="text" maxlength="120" required />
+          <label for="recordPhone">Phone</label>
+          <input id="recordPhone" name="phone" type="tel" maxlength="30" required />
+          <label for="recordPeriod">Fee month</label>
+          <input id="recordPeriod" name="period" type="month" required />
+          <label for="recordMonthlyFee">Monthly fee (INR)</label>
+          <input id="recordMonthlyFee" name="monthly_fee" type="number" min="0" step="0.01" required />
+          <label for="recordDescription">Description (optional)</label>
+          <input id="recordDescription" name="description" type="text" maxlength="120" placeholder="Monthly fee" />
+          <label for="recordBreakdown">Fee breakdown JSON (optional)</label>
+          <textarea id="recordBreakdown" name="fee_breakdown" rows="3" placeholder='{"Tuition Fee": 2500, "Transport": 500}'></textarea>
+          <button id="saveStudentButton" class="btn-primary" type="submit">Save monthly fee</button>
+          <p id="studentFormStatus" class="admin-status" role="status" aria-live="polite"></p>
+        </form>
+      </details>
+
+      <section class="admin-records" aria-labelledby="studentRecordsTitle">
+        <div class="admin-records-heading">
+          <div>
+            <h2 id="studentRecordsTitle">Student records</h2>
+            <p>Balances and payment status are calculated from monthly fee charges and confirmed payments.</p>
+            <span id="recordCount" class="admin-record-count"></span>
+          </div>
+          <form id="studentSearchForm" class="admin-search-form">
+            <label class="sr-only" for="studentSearch">Search students</label>
+            <input id="studentSearch" type="search" placeholder="Search name or admission no." />
+            <button class="btn-outline" type="submit">Search</button>
+          </form>
+        </div>
+        <p id="studentListStatus" class="admin-status" role="status" aria-live="polite"></p>
+        <div class="admin-table-wrap">
+          <table class="admin-student-table">
+            <thead>
+              <tr>
+                <th scope="col">Admission no.</th>
+                <th scope="col">Student</th>
+                <th scope="col">Class</th>
+                <th scope="col">Guardian / phone</th>
+                <th scope="col">Outstanding</th>
+                <th scope="col">Monthly history</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody id="studentTableBody"></tbody>
+          </table>
+        </div>
+        <div class="admin-pagination">
+          <button id="previousPageButton" class="btn-outline" type="button">Previous</button>
+          <span id="studentPageLabel">Page 1</span>
+          <button id="nextPageButton" class="btn-outline" type="button">Next</button>
+        </div>
+      </section>
+      </section>
+    </section>
+  </main>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>

@@ -15,7 +15,7 @@
 
   <nav class="navbar">
     <a href="/" class="brand">
-      <img src="/images/logo.png" alt="HMS Logo" />
+      <img src="/images/logo.png" data-site-image="logo" alt="HMS Logo" />
       <div>
         <span class="brand-title">Happy Model School</span>
         <span class="brand-sub">Anandpur-Jharoth • Kharkhoda, Sonipat</span>
@@ -35,11 +35,11 @@
   </nav>
 
   <header class="section">
-    <span class="eyebrow reveal-hero">Corporate Social Responsibility Initiative</span>
-    <h1 class="reveal-hero" style="font-size: clamp(2.3rem, 4vw, 3.6rem); max-width: 880px; margin-bottom: 1.2rem;">
+    <span class="eyebrow reveal-hero" data-site-content="csr.hero_eyebrow">Corporate Social Responsibility Initiative</span>
+    <h1 class="reveal-hero" data-site-content="csr.hero_title" style="font-size: clamp(2.3rem, 4vw, 3.6rem); max-width: 880px; margin-bottom: 1.2rem;">
       Campus Infrastructure Modernisation & All-Weather Learning Spaces
     </h1>
-    <p class="reveal-hero" style="font-size: 1.08rem; color: var(--slate); max-width: 760px;">
+    <p class="reveal-hero" data-site-content="csr.hero_intro" style="font-size: 1.08rem; color: var(--slate); max-width: 760px;">
       As Kharkhoda undergoes rapid industrial transformation, Happy Model Shekshanik Samiti invites CSR partners to co-invest in safe classrooms, functional science laboratories, ergonomic seating, and an all-weather activity canopy for rural K–12 students.
     </p>
   </header>
@@ -49,11 +49,11 @@
     <div class="grid-2">
       <div>
         <span class="eyebrow">Community Need Assessment</span>
-        <h2 style="font-size: 2.2rem; margin-bottom: 1rem;">Serving Underserved Rural Households</h2>
-        <p style="color: var(--slate); margin-bottom: 1rem;">
+        <h2 data-site-content="csr.community_title" style="font-size: 2.2rem; margin-bottom: 1rem;">Serving Underserved Rural Households</h2>
+        <p data-site-content="csr.community_intro" style="color: var(--slate); margin-bottom: 1rem;">
           Verified student-household records demonstrate that <strong>74.78% of our students</strong> come from families earning ₹2 Lakh or less annually, and <strong>57.21% belong to BC/OBC, SC, and ST communities</strong>.
         </p>
-        <p style="color: var(--slate);">
+        <p data-site-content="csr.project_scope" style="color: var(--slate);">
           Partners may sponsor the complete ₹59,01,299.18 infrastructure upgrade or adopt any single priority component independently, backed by milestone audits, vendor quotations, asset registers, and fund utilisation certificates.
         </p>
       </div>
@@ -143,7 +143,7 @@
     <div style="margin-top: 3rem; padding: 2rem; background: var(--forest); color: var(--white); border-radius: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;">
       <div>
         <h3 style="font-size: 1.5rem;">Connect With Our CSR & Governance Desk</h3>
-        <p style="opacity: 0.85; font-size: 0.95rem; margin-top: 0.3rem;">Ritoo K. Antil (Vice President, Happy Model Shekshanik Samiti) • +91 999-669-5007</p>
+        <p style="opacity: 0.85; font-size: 0.95rem; margin-top: 0.3rem;">Ritoo K. Antil (Vice President, Happy Model Shekshanik Samiti) • <span data-site-content="contact.phone">+91 999-669-5007</span></p>
       </div>
       <a href="/contact" class="btn-primary" style="background: var(--ochre); border-color: var(--ochre); color: var(--forest) !important;">Request Full Dossier & Site Visit</a>
     </div>
@@ -154,11 +154,12 @@
       <div><h3 class="serif" style="color: var(--white); font-size: 1.5rem; margin-bottom: 0.75rem;">Happy Model School</h3><p style="font-size: 0.9rem; opacity: 0.85;">Happy Model Shekshanik Samiti (Reg. 1336-1987)<br />Anandpur-Jharoth, Kharkhoda, Sonipat – 131403</p></div>
       <div><h4>Institution</h4><a href="/about">About & Leadership</a><a href="/campus">Academics & Campus</a><a href="/csr">CSR Partnerships</a><a href="/contact">Contact Office</a></div>
       <div><h4>Parents & Legal</h4><a href="/payment">Payment</a><a href="/legal#terms">Terms & Conditions</a><a href="/legal#privacy">Privacy Policy</a><a href="/legal#refund">Fee Refund Policy</a></div>
-      <div><h4>Office Desk</h4><p style="font-size: 0.9rem;">+91 999-669-5007</p><p style="font-size: 0.9rem;">happymodelschool1987@gmail.com</p></div>
+      <div><h4>Office Desk</h4><p data-site-content="contact.phone" style="font-size: 0.9rem;">+91 999-669-5007</p><p data-site-content="contact.email" style="font-size: 0.9rem;">happymodelschool1987@gmail.com</p></div>
     </div>
     <div class="footer-bottom"><span>© 2026 Happy Model Shekshanik Samiti.</span><span>HBSE Affiliation No. 18115 • School Code: 25860</span></div>
   </footer>
 
+  <script src="/js/site-content.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="/js/motion.js"></script>

@@ -11,7 +11,7 @@
 <body class="contact-page">
   <nav class="navbar">
     <a href="/" class="brand">
-      <img src="/images/logo.png" alt="Happy Model School crest" />
+      <img src="/images/logo.png" data-site-image="logo" alt="Happy Model School crest" />
       <div>
         <span class="brand-title">Happy Model School</span>
         <span class="brand-sub">Anandpur-Jharoth • Sonipat</span>
@@ -34,15 +34,15 @@
     <header class="contact-hero">
       <div class="contact-hero__copy">
         <span class="eyebrow">We’re here to help</span>
-        <h1 class="reveal-hero">Let’s make your next step simple.</h1>
-        <p class="text-justified">Have a question about admissions, school life, or getting in touch? Reach our team by phone, email, or a visit to campus.</p>
+        <h1 class="reveal-hero" data-site-content="contact.hero_title">Let’s make your next step simple.</h1>
+        <p class="text-justified" data-site-content="contact.hero_intro">Have a question about admissions, school life, or getting in touch? Reach our team by phone, email, or a visit to campus.</p>
         <div class="contact-hero__actions">
-          <a class="btn-primary" href="tel:+919996695007">Call the school</a>
-          <a class="btn-outline" href="mailto:happymodelschool1987@gmail.com">Send an email</a>
+          <a class="btn-primary" href="tel:+919996695007" data-site-href="contact.phone">Call the school</a>
+          <a class="btn-outline" href="mailto:happymodelschool1987@gmail.com" data-site-href="contact.email">Send an email</a>
         </div>
       </div>
       <figure class="contact-hero__photo">
-        <img src="/images/hero-campus.jpg" alt="Students gathered in the Happy Model School courtyard" />
+        <img src="/images/hero-campus.jpg" data-site-image="contact.hero" alt="Students gathered in the Happy Model School courtyard" />
         <figcaption><span>Happy Model School</span><strong>Anandpur-Jharoth, Sonipat</strong></figcaption>
       </figure>
     </header>
@@ -50,28 +50,30 @@
     <section class="contact-details section">
       <div class="contact-section-heading">
         <span class="eyebrow">Contact information</span>
-        <h2>We’d love to hear from you.</h2>
-        <p class="text-justified">Choose whichever way is easiest. We’ll be happy to point you in the right direction.</p>
+        <h2 data-site-content="contact.section_title">We’d love to hear from you.</h2>
+        <p class="text-justified" data-site-content="contact.section_intro">Choose whichever way is easiest. We’ll be happy to point you in the right direction.</p>
       </div>
 
       <div class="contact-card-grid">
         <article class="contact-card">
           <span class="contact-card__kicker">Call us</span>
           <h3>Talk to the school office</h3>
-          <a class="contact-card__link" href="tel:+919996695007">+91 999-669-5007</a>
+          <a class="contact-card__link" href="tel:+919996695007" data-site-content="contact.phone" data-site-href="contact.phone">+91 999-669-5007</a>
           <p class="text-justified">For admissions and general school enquiries, give our team a call.</p>
         </article>
         <article class="contact-card contact-card--highlight">
           <span class="contact-card__kicker">Email us</span>
           <h3>Send us a message</h3>
-          <a class="contact-card__link contact-card__email" href="mailto:happymodelschool1987@gmail.com">happymodelschool1987@gmail.com</a>
+          <a class="contact-card__link contact-card__email" href="mailto:happymodelschool1987@gmail.com" data-site-content="contact.email" data-site-href="contact.email">happymodelschool1987@gmail.com</a>
           <p class="text-justified">Share your question by email and our team can follow up with you.</p>
         </article>
         <article class="contact-card">
           <span class="contact-card__kicker">Visit us</span>
           <h3>Find us in Sonipat</h3>
-          <p class="contact-card__address">Anandpur-Jharoth,<br />Kharkhoda, Sonipat,<br />Haryana – 131403</p>
-          <a class="contact-card__map" href="https://maps.google.com/?q=Happy+Model+School+Anandpur-Jharoth+Sonipat" target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span></a>
+          <p class="contact-card__address" data-site-content="contact.address" style="white-space: pre-line;">Anandpur-Jharoth,
+Kharkhoda, Sonipat,
+Haryana – 131403</p>
+          <a class="contact-card__map" href="https://maps.google.com/?q=Happy+Model+School+Anandpur-Jharoth+Sonipat" data-site-href="contact.map_url" target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span></a>
         </article>
       </div>
     </section>
@@ -79,9 +81,9 @@
     <section class="contact-welcome">
       <div>
         <span class="eyebrow">A school rooted in its community</span>
-        <h2>Nearly four decades of learning, close to home.</h2>
+        <h2 data-site-content="contact.welcome_title">Nearly four decades of learning, close to home.</h2>
       </div>
-      <p class="text-justified">Happy Model School is operated by Happy Model Shekshanik Samiti (Reg. No. 1336-1987). We look forward to welcoming families and community partners.</p>
+      <p class="text-justified" data-site-content="contact.welcome_body">Happy Model School is operated by Happy Model Shekshanik Samiti (Reg. No. 1336-1987). We look forward to welcoming families and community partners.</p>
       <a href="/campus" class="btn-primary">Explore campus life</a>
     </section>
   </main>
@@ -108,8 +110,8 @@
       </div>
       <div>
         <h4>Office Desk</h4>
-        <p>Phone: +91 999-669-5007</p>
-        <p>happymodelschool1987@gmail.com</p>
+        <p>Phone: <span data-site-content="contact.phone">+91 999-669-5007</span></p>
+        <p data-site-content="contact.email">happymodelschool1987@gmail.com</p>
       </div>
     </div>
     <div class="footer-bottom">
@@ -118,6 +120,7 @@
     </div>
   </footer>
 
+  <script src="/js/site-content.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="/js/motion.js"></script>

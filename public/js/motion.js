@@ -128,11 +128,12 @@ function setupScrollClimber() {
   updatePosition();
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  splitHeadlineWords('h1');
-  splitHeroHeadlineLetters();
+document.addEventListener('DOMContentLoaded', async () => {
   setupNavigationMenu();
   setupScrollClimber();
+  await window.siteContentReady;
+  splitHeadlineWords('h1');
+  splitHeroHeadlineLetters();
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   // 1. GSAP-style Hero Choreography (Eyebrow + Masked Words + Copy + CTAs)
